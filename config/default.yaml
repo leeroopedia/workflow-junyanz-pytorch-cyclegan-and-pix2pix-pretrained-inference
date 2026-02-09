@@ -1,0 +1,31 @@
+# Default inference configuration for CycleGAN / pix2pix pretrained models.
+#
+# Override any value via command-line flags, e.g.:
+#   python scripts/run_inference.py --dataroot ./my_images --name horse2zebra_pretrained
+
+# --- Model ---
+model_type: cyclegan          # 'cyclegan' or 'pix2pix'
+name: horse2zebra_pretrained  # Experiment name (must match checkpoint directory)
+checkpoints_dir: ./checkpoints
+epoch: latest                 # Which checkpoint to load ('latest' or epoch number)
+
+# Generator architecture
+netG: resnet_9blocks          # resnet_9blocks | resnet_6blocks | unet_256 | unet_128
+ngf: 64                       # Number of generator filters in last conv layer
+norm: instance                # Normalization type: instance | batch | none
+no_dropout: true              # Disable dropout (required for CycleGAN)
+input_nc: 3                   # Number of input channels (3 = RGB)
+output_nc: 3                  # Number of output channels (3 = RGB)
+direction: AtoB               # Translation direction: AtoB or BtoA
+
+# --- Data ---
+dataroot: ./datasets/horse2zebra/testA  # Path to input images
+load_size: 256                # Scale images to this size
+crop_size: 256                # Then crop to this size
+preprocess: resize_and_crop   # resize_and_crop | crop | scale_width | none
+num_test: 50                  # Maximum number of images to process
+
+# --- Output ---
+results_dir: ./results        # Where to save outputs
+display_winsize: 256          # Image display width in HTML gallery
+aspect_ratio: 1.0             # Aspect ratio of saved images
